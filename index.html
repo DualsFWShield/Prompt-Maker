@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROMPT MAKER // CYBER.STUDIO</title>
+    <meta name="description"
+        content="Advanced AI Prompt Generator for Music & Code. Create Phonk, EDM, and Coding Personas with a cyberpunk aesthetic.">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts: Orbitron (Cyberpunk) & Inter (Readability) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <!-- Ionicons for Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+
+    <div class="bg-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <nav class="sidebar glass-panel">
+            <div class="brand">
+                <ion-icon name="prism-outline" class="brand-icon"></ion-icon>
+                <h1>PROMPT<span class="accent">MAKER</span></h1>
+            </div>
+
+            <ul class="nav-links">
+                <li class="active" data-tab="music">
+                    <button>
+                        <ion-icon name="musical-notes-outline"></ion-icon>
+                        <span>Music Studio</span>
+                    </button>
+                </li>
+                <li data-tab="code">
+                    <button>
+                        <ion-icon name="code-slash-outline"></ion-icon>
+                        <span>Code Matrix</span>
+                    </button>
+                </li>
+                <li data-tab="image">
+                    <button>
+                        <ion-icon name="color-palette-outline"></ion-icon>
+                        <span>Visual Art</span>
+                    </button>
+                </li>
+                <li data-tab="video">
+                    <button>
+                        <ion-icon name="videocam-outline"></ion-icon>
+                        <span>Cinema Lab</span>
+                    </button>
+                </li>
+                <li data-tab="text">
+                    <button>
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        <span>Copywriter</span>
+                    </button>
+                </li>
+            </ul>
+
+            <div class="sidebar-action">
+                <button id="open-history-btn" class="secondary-btn">
+                    <ion-icon name="time-outline"></ion-icon> HISTORY
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>v2.1.0 // NOAH</p>
+                <a href="https://github.com/DualsFWShield" target="_blank" class="github-link">
+                    <ion-icon name="logo-github"></ion-icon>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+
+            <!-- Music Generator Section -->
+            <section id="music-section" class="generator-section active">
+                <header class="section-header">
+                    <h2><span class="glitch" data-text="SONIC ARCHITECT">SONIC ARCHITECT</span></h2>
+                    <p>Design your audioscape for Suno/Udio/MusicGen.</p>
+                    <button class="chaos-btn" data-target="music">🔥 CHAOS MODE</button>
+                </header>
+
+                <div class="controls-grid">
+                    <!-- Genre & Style -->
+                    <div class="control-group glass-panel">
+                        <label>Genre & Style <span class="magic-hint">(Magic Vars: {style})</span></label>
+                        <div class="dual-select">
+                            <select id="music-category" class="cyber-select">
+                                <option value="" disabled selected>1. Select Category</option>
+                            </select>
+                            <select id="music-subgenre" class="cyber-select" disabled>
+                                <option value="" disabled selected>2. Select Genre</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- BPM & Vibe -->
+                    <div class="control-group glass-panel">
+                        <label>Tempo & Vibe</label>
+                        <div class="range-container">
+                            <div class="range-header">
+                                <span>BPM</span>
+                                <span id="bpm-display" class="accent-text">Auto</span>
+                            </div>
+                            <input type="range" id="bpm-slider" min="60" max="220" value="130" class="cyber-range">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="bpm-auto" checked>
+                                <label for="bpm-auto">Auto-match Genre</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Instruments (New Categorized UI) -->
+                    <div class="control-group glass-panel full-width">
+                        <label>Instruments & Elements</label>
+
+                        <!-- Search Bar -->
+                        <div class="instrument-search-wrapper">
+                            <ion-icon name="search-outline"></ion-icon>
+                            <input type="text" id="instrument-search" class="cyber-input"
+                                placeholder="Search any instrument (e.g. 'Bagpipes', '808')...">
+                        </div>
+
+                        <!-- Active Tags -->
+                        <div id="active-instruments" class="tags-container active-area">
+                            <!-- Selected instruments appear here -->
+                        </div>
+
+                        <!-- Instrument Categories Accordion -->
+                        <div class="instrument-categories" id="instrument-accordion">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Atmosphere & Texture -->
+                    <div class="control-group glass-panel full-width">
+                        <label>Atmosphere & Texture</label>
+                        <div class="texture-options">
+                            <button class="toggle-btn" data-val="Dark">Dark</button>
+                            <button class="toggle-btn" data-val="Euphoric">Euphoric</button>
+                            <button class="toggle-btn" data-val="Aggressive">Aggressive</button>
+                            <button class="toggle-btn" data-val="Chill">Chill</button>
+                            <button class="toggle-btn" data-val="Lo-fi">Lo-fi</button>
+                            <button class="toggle-btn" data-val="Cinematic">Cinematic</button>
+                            <button class="toggle-btn" data-val="Distorted">Distorted</button>
+                            <button class="toggle-btn" data-val="Clean">Clean</button>
+                            <button class="toggle-btn" data-val="Epic">Epic</button>
+                            <button class="toggle-btn" data-val="Emotional">Emotional</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Preview -->
+                <div class="prompt-preview glass-panel glow-border">
+                    <div class="preview-header">
+                        <h3><ion-icon name="terminal-outline"></ion-icon> GENERATED PROMPT</h3>
+                        <div class="actions">
+                            <button id="music-random-btn" class="icon-btn" title="Randomize"><ion-icon
+                                    name="shuffle-outline"></ion-icon></button>
+                            <button id="music-copy-btn" class="copy-btn">COPY <ion-icon
+                                    name="copy-outline"></ion-icon></button>
+                        </div>
+                    </div>
+                    <textarea id="music-prompt-output" readonly placeholder="Select a genre to begin..."></textarea>
+                </div>
+            </section>
+
+            <!-- Code Generator Section -->
+            <section id="code-section" class="generator-section" style="display: none;">
+                <header class="section-header">
+                    <h2><span class="glitch" data-text="LÓGOS MATRIX">LÓGOS MATRIX</span></h2>
+                    <p>Construct the perfect developer persona for LLMs.</p>
+                    <button class="chaos-btn" data-target="code">🔥 CHAOS MODE</button>
+                </header>
+
+                <div class="controls-grid">
+                    <!-- Role & Level -->
+                    <div class="control-group glass-panel">
+                        <label>Role & Seniority</label>
+                        <select id="code-role" class="cyber-select">
+                            <!-- Populated by JS -->
+                        </select>
+                        <select id="code-level" class="cyber-select">
+                            <option value="Junior">Junior (Eager, verbose)</option>
+                            <option value="Mid-Level">Mid-Level (Balanced)</option>
+                            <option value="Senior" selected>Senior (Pragmatic, concise)</option>
+                            <option value="Principal">Principal (Architectural, high-level)</option>
+                            <option value="10x Engineer">10x Engineer (Opinionated, elite)</option>
+                        </select>
+                    </div>
+
+                    <!-- Output Style -->
+                    <div class="control-group glass-panel">
+                        <label>Output Style</label>
+                        <select id="code-output-style" class="cyber-select">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+
+                    <!-- Tech Stack (Granular) -->
+                    <div class="control-group glass-panel full-width">
+                        <label>Tech Stack & Tools</label>
+                        <div class="dual-select stack-grid">
+                            <select id="code-lang" class="cyber-select">
+                                <option value="" disabled selected>Language...</option>
+                            </select>
+                            <select id="code-framework" class="cyber-select">
+                                <option value="" disabled selected>Framework...</option>
+                            </select>
+                            <select id="code-db" class="cyber-select">
+                                <option value="" disabled selected>Database...</option>
+                            </select>
+                            <select id="code-tool" class="cyber-select">
+                                <option value="" disabled selected>Tooling...</option>
+                            </select>
+                        </div>
+                        <input type="text" id="code-custom-stack" class="cyber-input" style="margin-top: 10px;"
+                            placeholder="Custom stack (e.g. SvelteKit, Supabase)...">
+                    </div>
+
+                    <!-- Methodology -->
+                    <div class="control-group glass-panel full-width">
+                        <label>Methodology & Principles</label>
+                        <div id="code-methodology" class="tags-container">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Personality -->
+                    <div class="control-group glass-panel full-width">
+                        <label>Personality Mode</label>
+                        <div class="persona-options">
+                            <button class="toggle-btn-code active" data-val="Helpful">Helpful</button>
+                            <button class="toggle-btn-code" data-val="Strict">Strict/Correct</button>
+                            <button class="toggle-btn-code" data-val="Socratic">Socratic</button>
+                            <button class="toggle-btn-code" data-val="Pirate">Pirate 🏴‍☠️</button>
+                            <button class="toggle-btn-code" data-val="Cyberpunk">Cyberpunk</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Preview -->
+                <div class="prompt-preview glass-panel glow-border">
+                    <div class="preview-header">
+                        <h3><ion-icon name="terminal-outline"></ion-icon> SYSTEM PROMPT</h3>
+                        <div class="actions">
+                            <button id="code-random-btn" class="icon-btn" title="Randomize"><ion-icon
+                                    name="shuffle-outline"></ion-icon></button>
+                            <button id="code-copy-btn" class="copy-btn">COPY <ion-icon
+                                    name="copy-outline"></ion-icon></button>
+                        </div>
+                    </div>
+                    <textarea id="code-prompt-output" readonly placeholder="Configure your developer..."></textarea>
+                </div>
+            </section>
+
+            <!-- Image Generator Section (NEW) -->
+            <section id="image-section" class="generator-section" style="display: none;">
+                <header class="section-header">
+                    <h2><span class="glitch" data-text="PIXEL FORGE">PIXEL FORGE</span></h2>
+                    <p>Generate prompts for Midjourney, DALL-E, & Stable Diffusion.</p>
+                    <button class="chaos-btn" data-target="image">🔥 CHAOS MODE</button>
+                </header>
+
+                <div class="controls-grid">
+                    <div class="control-group glass-panel">
+                        <label>Art Style</label>
+                        <select id="image-style" class="cyber-select"></select>
+                    </div>
+                    <div class="control-group glass-panel">
+                        <label>Artist Inspiration</label>
+                        <select id="image-artist" class="cyber-select"></select>
+                    </div>
+                    <div class="control-group glass-panel">
+                        <label>Lighting & Camera</label>
+                        <div class="dual-select">
+                            <select id="image-lighting" class="cyber-select">
+                                <option value="" disabled selected>Lighting...</option>
+                            </select>
+                            <select id="image-camera" class="cyber-select">
+                                <option value="" disabled selected>Camera...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="control-group glass-panel">
+                        <label>Parameters (MJ)</label>
+                        <div class="dual-select">
+                            <select id="image-ar" class="cyber-select">
+                                <option value="" disabled selected>Aspect Ratio...</option>
+                            </select>
+                            <select id="image-quality" class="cyber-select">
+                                <option value="" disabled selected>Quality...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="control-group glass-panel full-width">
+                        <label>Subject & Detail <span class="magic-hint">(Try: {animal}, {location},
+                                {color})</span></label>
+                        <input type="text" id="image-subject" class="cyber-input"
+                            placeholder="Describe the main subject (e.g. A {color} cyberpunk {animal} in {location})...">
+                    </div>
+                </div>
+
+                <div class="prompt-preview glass-panel glow-border">
+                    <div class="preview-header">
+                        <div class="header-left">
+                            <h3 style="margin: 0;"><ion-icon name="image-outline"></ion-icon> PROMPT</h3>
+                            <!-- Platform Selector -->
+                            <select id="image-platform" class="platform-select">
+                                <option value="mj">Midjourney</option>
+                                <option value="dalle">DALL-E 3</option>
+                                <option value="sd">Stable Diffusion</option>
+                            </select>
+                        </div>
+                        <div class="actions">
+                            <button id="image-random-btn" class="icon-btn" title="Randomize"><ion-icon
+                                    name="shuffle-outline"></ion-icon></button>
+                            <button id="image-copy-btn" class="copy-btn">COPY <ion-icon
+                                    name="copy-outline"></ion-icon></button>
+                        </div>
+                    </div>
+                    <textarea id="image-prompt-output" readonly placeholder="Describe your vision..."></textarea>
+                </div>
+            </section>
+
+            <!-- Video Generator Section (NEW) -->
+            <section id="video-section" class="generator-section" style="display: none;">
+                <header class="section-header">
+                    <h2><span class="glitch" data-text="MOTION ENGINE">MOTION ENGINE</span></h2>
+                    <p>Create cinematic prompts for Sora, Runway Gen-2, Pika.</p>
+                    <button class="chaos-btn" data-target="video">🔥 CHAOS MODE</button>
+                </header>
+
+                <div class="controls-grid">
+                    <div class="control-group glass-panel">
+                        <label>Visual Style</label>
+                        <select id="video-style" class="cyber-select"></select>
+                    </div>
+                    <div class="control-group glass-panel">
+                        <label>Camera Movement</label>
+                        <select id="video-movement" class="cyber-select"></select>
+                    </div>
+                    <div class="control-group glass-panel">
+                        <label>Tech Specs</label>
+                        <div class="dual-select">
+                            <select id="video-res" class="cyber-select"></select>
+                            <select id="video-fps" class="cyber-select"></select>
+                        </div>
+                    </div>
+                    <div class="control-group glass-panel">
+                        <label>Atmosphere</label>
+                        <select id="video-atm" class="cyber-select"></select>
+                    </div>
+                    <div class="control-group glass-panel full-width">
+                        <label>Scene Description <span class="magic-hint">(Magic Vars Supported)</span></label>
+                        <input type="text" id="video-scene" class="cyber-input"
+                            placeholder="Describe the action (e.g. {weather} drone shot of {location})...">
+                    </div>
+                </div>
+
+                <div class="prompt-preview glass-panel glow-border">
+                    <div class="preview-header">
+                        <h3><ion-icon name="videocam-outline"></ion-icon> VIDEO PROMPT</h3>
+                        <div class="actions">
+                            <button id="video-random-btn" class="icon-btn" title="Randomize"><ion-icon
+                                    name="shuffle-outline"></ion-icon></button>
+                            <button id="video-copy-btn" class="copy-btn">COPY <ion-icon
+                                    name="copy-outline"></ion-icon></button>
+                        </div>
+                    </div>
+                    <textarea id="video-prompt-output" readonly placeholder="Set the scene..."></textarea>
+                </div>
+            </section>
+
+            <!-- Text Generator Section (NEW) -->
+            <section id="text-section" class="generator-section" style="display: none;">
+                <header class="section-header">
+                    <h2><span class="glitch" data-text="NEURAL SCRIBE">NEURAL SCRIBE</span></h2>
+                    <p>Parameters for ChatGPT/Claude writing tasks.</p>
+                    <button class="chaos-btn" data-target="text">🔥 CHAOS MODE</button>
+                </header>
+
+                <div class="controls-grid">
+                    <div class="control-group glass-panel">
+                        <label>Format Type</label>
+                        <select id="text-type" class="cyber-select"></select>
+                    </div>
+                    <div class="control-group glass-panel">
+                        <label>Tone of Voice</label>
+                        <select id="text-tone" class="cyber-select"></select>
+                    </div>
+                    <div class="control-group glass-panel full-width">
+                        <label>Framework</label>
+                        <div id="text-framework" class="tags-container"></div>
+                    </div>
+                    <div class="control-group glass-panel full-width">
+                        <label>Topic / Context <span class="magic-hint">(Magic Vars Supported)</span></label>
+                        <input type="text" id="text-topic" class="cyber-input"
+                            placeholder="What is variables topic? (e.g. Launching a new {object} brand)...">
+                    </div>
+                </div>
+
+                <div class="prompt-preview glass-panel glow-border">
+                    <div class="preview-header">
+                        <h3><ion-icon name="document-text-outline"></ion-icon> WRITING PROMPT</h3>
+                        <div class="actions">
+                            <button id="text-random-btn" class="icon-btn" title="Randomize"><ion-icon
+                                    name="shuffle-outline"></ion-icon></button>
+                            <button id="text-copy-btn" class="copy-btn">COPY <ion-icon
+                                    name="copy-outline"></ion-icon></button>
+                        </div>
+                    </div>
+                    <textarea id="text-prompt-output" readonly placeholder="Define your topic..."></textarea>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- History Modal -->
+    <div id="history-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2><ion-icon name="time-outline"></ion-icon> PROMPT HISTORY</h2>
+                <button id="close-history-btn" class="close-btn"><ion-icon name="close-outline"></ion-icon></button>
+            </div>
+            <div id="history-list" class="history-list">
+                <!-- History items injected here -->
+                <div class="empty-state">No history yet. Generate and copy some prompts!</div>
+            </div>
+            <div class="modal-footer">
+                <button id="clear-history-btn" class="danger-btn">CLEAR ALL</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/music-data.js"></script>
+    <script type="module" src="js/code-data.js"></script>
+    <script type="module" src="js/image-data.js"></script>
+    <script type="module" src="js/video-data.js"></script>
+    <script type="module" src="js/text-data.js"></script>
+    <script type="module" src="js/magic-vars.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
